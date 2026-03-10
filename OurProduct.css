@@ -1,0 +1,201 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+
+a {
+    text-decoration: none;
+    color: rgb(255, 207, 164);
+}
+
+.container {
+    width: 100%;
+    flex: 1;
+    /* Stretch to fill space */
+    padding-top: 50px;
+    background-color: var(--primary-color);
+    padding-bottom: 80px;
+    color: var(--secondary-color);
+}
+
+.titleCon {
+    margin-top: 35px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Added animation */
+    animation: fadeInDown 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+/* Stagger animation for the second title */
+.container>.titleCon:nth-of-type(2) {
+    animation-delay: 0.6s;
+}
+
+.title {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.line {
+    margin-top: 10px;
+    width: 7%;
+    height: 2px;
+    background-color: var(--secondary-color);
+    border-radius: 20px;
+}
+
+.confood {
+    display: flex;
+    width: 100%;
+    margin-top: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 0 20px;
+}
+
+.contents {
+    width: 100%;
+    margin-top: 5%;
+    font-size: xx-large;
+    color: var(--primary-color);
+    padding: 0px 30px;
+}
+
+.food {
+    display: flex;
+    border-radius: 20px;
+    background-color: var(--secondary-color);
+    box-shadow: var(--shadow-soft);
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 35px;
+    width: 30%;
+    max-width: 300px;
+    min-width: 300px;
+    transition: transform var(--transition-speed) ease-in-out, box-shadow var(--transition-speed) ease-in-out;
+    /* Added animation */
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Staggered animation for food items in the first section */
+.container>.confood:nth-of-type(1) .food:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.container>.confood:nth-of-type(1) .food:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.container>.confood:nth-of-type(1) .food:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+/* Staggered animation for food items in the second section */
+.container>.confood:nth-of-type(2) .food:nth-child(1) {
+    animation-delay: 0.8s;
+}
+
+.container>.confood:nth-of-type(2) .food:nth-child(2) {
+    animation-delay: 1.0s;
+}
+
+.container>.confood:nth-of-type(2) .food:nth-child(3) {
+    animation-delay: 1.2s;
+}
+
+.food:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+img {
+    width: 50%;
+    min-height: 200px;
+    padding-top: 20px;
+    object-fit: contain;
+}
+
+.desc {
+    margin: 0px 25px 0px 25px;
+}
+
+.desc h1 {
+    color: var(--primary-color);
+}
+
+.desc p {
+    margin-top: 10px;
+    color: #5C2B1E;
+}
+
+/* Keyframe Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .confood {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        /* Tighter gap */
+    }
+
+    .food {
+        width: 47%;
+        max-width: 180px;
+        /* Much smaller cards */
+        min-width: unset;
+        /* Remove min-width restriction */
+    }
+
+    .title {
+        font-size: 1.5rem;
+        /* Smaller font */
+    }
+
+    .desc h1 {
+        font-size: 1rem;
+    }
+
+    .desc p {
+        font-size: 0.7rem;
+        margin-top: 5px;
+    }
+
+    img {
+        min-height: 100px;
+        /* Scale images down */
+    }
+}

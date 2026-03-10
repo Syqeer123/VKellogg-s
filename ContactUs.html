@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VKellogg's - Contact Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="ContactUs.css">
+    <link rel="stylesheet" href="global-animations.css">
+    <script src="animations.js" defer></script>
+</head>
+
+<body>
+    <div class="navbar">
+        <h1 class="Logo" onclick="window.location.href = 'index.html';">VKellogg's</h1>
+        <div class="desktop-links">
+            <a href="OurProducts.html">OUR PRODUCTS</a>
+            <a href="Recipes.html">RECIPES</a>
+            <a href="AboutUs.html">ABOUT US</a>
+            <a href="ContactUs.html">CONTACT US</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <a href="index.html">HOME</a>
+        <a href="OurProducts.html">OUR PRODUCTS</a>
+        <a href="Recipes.html">RECIPES</a>
+        <a href="AboutUs.html">ABOUT US</a>
+        <a href="ContactUs.html">CONTACT US</a>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="box">
+                <div class="title">
+                    <h1>CONTACT US</h1>
+                    <div class="line"></div>
+                </div>
+                <div class="boxCon">
+                    <div class="Fname">
+                        <h1>First Name</h1>
+                        <input type="text" required>
+                    </div>
+                    <div class="Fname">
+                        <h1>Last Name</h1>
+                        <input type="text" required>
+                    </div>
+                </div>
+                <div class="boxCon">
+                    <div class="Fname">
+                        <h1>Email</h1>
+                        <input type="email" required>
+                    </div>
+                    <div class="Fname">
+                        <h1>Phone Number</h1>
+                        <input type="tel" required>
+                    </div>
+                </div>
+                <div class="inquiry">
+                    <h1>Inquiry</h1>
+                    <textarea required></textarea>
+                </div>
+                <div class="menubuttoncenter">
+                    <button type="submit">SUBMIT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bottom">
+        <div class="insides">
+            <h1 class="Vk">VKellogg's</h1>
+            <h1 class="para">© 2024 VKellogg’s. All rights reserved.</h1>
+        </div>
+    </div>
+</body>
+
+</html>

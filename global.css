@@ -1,0 +1,283 @@
+/* global.css - Shared styles for VKellogg's */
+/* CSS Variables for Easy Editing */
+:root {
+    --primary-color: brown;
+    --primary-color-hover: #801C1C;
+    /* Darker brown for hover states */
+    --secondary-color: rgb(255, 207, 164);
+    /* Peach/Light Orange */
+    --background-dark: rgb(39, 39, 39);
+    --text-dark: #333;
+    --font-main: 'Poppins', sans-serif;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+    /* Softer, wider shadow for elegance */
+    --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+    /* More elevated shadow */
+    --transition-speed: 0.35s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    box-sizing: border-box;
+    line-height: 1.6;
+    /* Better readability */
+}
+
+body {
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #FFF4EB;
+    /* Very soft peach off-white for premium feel */
+    color: var(--text-dark);
+}
+
+/* Main Content Wrapper (Expands to push footer down) */
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    height: 9vh;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background-color: rgba(165, 42, 42, 0.95);
+    /* Slightly transparent brown */
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1005;
+    /* MUST be higher than sidebar to show the X hamburger */
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(10px);
+    /* Premium glassmorphism blur */
+}
+
+.navbar h1 {
+    color: var(--secondary-color);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+.desktop-links {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 500;
+    font-size: 1.05rem;
+    /* Slightly larger, more breathable links */
+    letter-spacing: 0.8px;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color var(--transition-speed) ease;
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--secondary-color);
+    transform-origin: bottom right;
+    transition: transform var(--transition-speed) ease-out;
+}
+
+.navbar a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+.navbar a:hover {
+    color: #ffffff;
+}
+
+.navbar .Logo {
+    transition: transform var(--transition-speed) ease-in-out;
+}
+
+.navbar .Logo:hover {
+    transform: scale(1.05);
+}
+
+/* Global Footer */
+.bottom {
+    width: 100%;
+    background-color: var(--background-dark);
+}
+
+.bottom .insides {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 40px;
+    /* Thicker, better balanced footer */
+    color: var(--secondary-color);
+    opacity: 0.9;
+}
+
+/* Global Buttons */
+button {
+    transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    font-family: var(--font-main);
+}
+
+button:hover {
+    background-color: var(--primary-color-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(165, 42, 42, 0.4);
+}
+
+/* Titles and Headings Base */
+h1,
+h2,
+h3,
+h4 {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Sidebar and Hamburger (Mobile) */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 1001;
+    /* Above sidebar */
+}
+
+.hamburger .bar {
+    width: 28px;
+    height: 3px;
+    background-color: var(--secondary-color);
+    border-radius: 3px;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    /* Bouncy */
+}
+
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+.sidebar {
+    position: fixed;
+    top: 70px;
+    /* Always slide out BELOW the 70px mobile navbar */
+    right: -100%;
+    width: 280px;
+    height: calc(100vh - 70px);
+    background-color: rgba(165, 42, 42, 0.45);
+    /* Intense frosty transparency */
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding-top: 50px;
+    padding-left: 30px;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+    transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    /* Bouncy */
+}
+
+.sidebar.open {
+    right: 0;
+}
+
+.sidebar a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar a:hover {
+    color: #fff;
+    transform: translateX(10px);
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Global Mobile Responsiveness */
+@media (max-width: 768px) {
+    .desktop-links {
+        display: none !important;
+    }
+
+    .hamburger {
+        display: flex;
+        margin-left: auto;
+        /* Push heavily to right */
+    }
+
+    .navbar {
+        height: 70px;
+        padding: 0px 20px;
+        position: relative;
+        /* For absolute logo centering */
+    }
+
+    .navbar .Logo {
+        font-size: 1.5rem;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .navbar .Logo:hover {
+        transform: translateX(-50%) scale(1.05);
+        /* Maintain centering on hover */
+    }
+
+    .bottom .insides {
+        flex-direction: row;
+        justify-content: space-between;
+        /* Texts far apart */
+        font-size: 0.45rem;
+        /* Significantly smaller */
+        padding: 5px 10px;
+    }
+}

@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: rgb(255, 207, 164);
+}
+
+.container {
+    width: 100%;
+    flex: 1;
+    /* Stretch to fill space */
+    padding-top: 50px;
+    background-color: var(--primary-color);
+    padding-bottom: 80px;
+    color: var(--secondary-color);
+}
+
+.titleCon {
+    margin-top: 35px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fadeInDown 0.8s ease-out forwards;
+}
+
+.title {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.line {
+    margin-top: 10px;
+    width: 10%;
+    height: 2px;
+    background-color: var(--secondary-color);
+}
+
+.confood {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    gap: 30px;
+}
+
+.food {
+    display: flex;
+    border-radius: 20px;
+    background-color: var(--secondary-color);
+    box-shadow: var(--shadow-soft);
+    align-items: center;
+    padding: 35px;
+    width: 80%;
+    min-height: 300px;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    opacity: 0;
+    /* Initially hidden for animation */
+    animation: fadeInLeft 0.8s ease-out forwards;
+}
+
+/* Staggered animation for recipe cards */
+.confood .food:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.confood .food:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.confood .food:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+
+.food:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow-hover);
+}
+
+ul {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+img {
+    width: 40%;
+    min-height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-right: 50px;
+}
+
+.desc {
+    color: var(--primary-color);
+    width: 50%;
+}
+
+.desc h1 {
+    color: var(--primary-color);
+}
+
+.desc ul {
+    margin-top: 10px;
+}
+
+/* Keyframe Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .confood {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .food {
+        flex-direction: column;
+        width: 47%;
+        max-width: 180px;
+        /* Considerably smaller boxes */
+        min-width: unset;
+        /* Remove min-width restriction from desktop */
+    }
+
+    .food img {
+        width: 100%;
+        max-width: 140px;
+        height: auto;
+        min-height: 100px;
+        border-radius: 20px 20px 0 0;
+        margin: 0 auto;
+        /* Force horizontal center block */
+        align-self: center;
+        /* Force flex center */
+    }
+
+    .desc {
+        width: 100%;
+        padding: 10px;
+        /* less padding */
+        margin: 0;
+    }
+
+    .title {
+        font-size: 1.5rem;
+        /* smaller title */
+    }
+
+    .desc h1 {
+        font-size: 1rem;
+        /* smaller titles */
+    }
+
+    .desc p,
+    .desc li,
+    .desc ul {
+        font-size: 0.7rem;
+        /* smaller details */
+        margin-top: 5px;
+        padding-left: 10px;
+        /* Less list padding */
+    }
+}

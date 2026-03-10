@@ -1,0 +1,215 @@
+.contents {
+    width: 100%;
+    margin-top: 5%;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--primary-color);
+    padding: 0px 30px;
+}
+
+.foods {
+    margin-top: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    /* Increased gap for elegance */
+    padding-bottom: 40px;
+}
+
+.box {
+    min-height: 180px;
+    background-color: var(--primary-color);
+    border-radius: 20px;
+    text-align: center;
+    width: 300px;
+    box-shadow: var(--shadow-soft);
+    transition: transform var(--transition-speed) ease-in-out, box-shadow var(--transition-speed) ease-in-out;
+    opacity: 0;
+    /* Initially hidden for animation */
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.box:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.box h4 {
+    color: var(--secondary-color);
+    margin-top: 15px;
+}
+
+/* Staggered animation delay for each box */
+.foods .box:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.foods .box:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+
+.image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 250px;
+}
+
+.desc {
+    margin: 0px 0px 0px 60px;
+    color: var(--primary-color);
+}
+
+.foods img {
+    width: 80%;
+    border-radius: 12px;
+}
+
+.info {
+    width: 100%;
+    height: 70vh;
+    /* Re-adjusted hero height */
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--primary-color);
+    background-color: var(--secondary-color);
+    padding: 0px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Added animations for the hero section text and button */
+.mainInfo,
+.info p,
+.info a {
+    opacity: 0;
+    /* Initially hidden */
+    animation: fadeInDown 0.8s ease-out forwards;
+}
+
+.info p {
+    animation-delay: 0.2s;
+}
+
+.info a {
+    animation-delay: 0.4s;
+}
+
+.mainInfo {
+    font-size: 4.5rem;
+    color: var(--primary-color);
+}
+
+.info button {
+    margin-top: 40px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 25px;
+    color: var(--secondary-color);
+    background-color: var(--primary-color);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.contents button {
+    margin-top: 50px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 25px;
+    color: var(--secondary-color);
+    background-color: var(--primary-color);
+    font-weight: 600;
+    cursor: pointer;
+    justify-content: center;
+}
+
+.menubuttoncenter {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+/* Keyframe Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .mainInfo {
+        font-size: 1.8rem;
+        /* Smaller hero */
+    }
+
+    .info {
+        height: auto;
+        padding: 40px 15px;
+        /* Smaller padding */
+    }
+
+    .info p {
+        font-size: 1rem;
+        /* Smaller paragraph */
+    }
+
+    .foods {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        /* Tighter gap */
+    }
+
+    .box {
+        width: 47%;
+        /* Fit 2 boxes cleanly */
+        max-width: 170px;
+        min-height: 120px;
+        padding-bottom: 10px;
+    }
+
+    .image {
+        min-height: 120px;
+        /* Scale image down */
+    }
+
+    .contents {
+        padding: 0px 5px;
+        /* Free up space */
+    }
+
+    .desc {
+        text-align: center;
+        margin: 0;
+        font-size: 1.1rem;
+        /* Much smaller Title */
+    }
+
+    .box h4 {
+        margin-top: 10px;
+        font-size: 1rem;
+    }
+}
